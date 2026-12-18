@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102a43">
+<title>Railway Ticket Booking | Student Project</title>
+<style>
+:root{--navy:#102a43;--blue:#1769aa;--sky:#eaf4fb;--ink:#183247;--muted:#62788a;--line:#dce6ed;--green:#147d55;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:#f4f7fa;color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(120deg,#102a43,#1769aa);color:white;padding:22px max(5vw,20px)}
+.nav{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{font-weight:800;font-size:19px;letter-spacing:.2px}.tag{font-size:12px;border:1px solid #ffffff70;padding:7px 11px;border-radius:30px}
+main{max-width:1100px;margin:34px auto;padding:0 20px}.hero{display:grid;grid-template-columns:1.35fr .8fr;gap:22px;align-items:stretch}.panel,.train-card,.booking{background:white;border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 28px #102a4310}
+.intro{padding:34px;background:linear-gradient(140deg,#fff,#eaf4fb)}h1{font-size:clamp(30px,4vw,44px);line-height:1.12;margin:10px 0 14px;color:var(--navy)}p{line-height:1.6;color:var(--muted)}.eyebrow{color:var(--blue);font-weight:800;text-transform:uppercase;font-size:12px;letter-spacing:1.5px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:24px}.stat{background:#ffffffd9;border:1px solid var(--line);padding:13px;border-radius:12px}.stat b{display:block;color:var(--navy);font-size:19px}.stat span{font-size:11px;color:var(--muted)}
+.train-card{padding:25px;display:flex;flex-direction:column;justify-content:space-between}.train-top{display:flex;justify-content:space-between;align-items:center}.train-icon{font-size:28px;background:var(--sky);padding:12px;border-radius:13px}.pill{font-size:12px;color:var(--green);background:#e7f6ef;padding:6px 10px;border-radius:30px;font-weight:700}.route{display:flex;align-items:center;justify-content:space-between;margin:22px 0}.city b{font-size:19px;color:var(--navy)}.city small{display:block;color:var(--muted);margin-top:4px}.track{flex:1;border-top:2px dashed #9db7c9;margin:0 14px;position:relative}.track:after{content:"➜";position:absolute;right:40%;top:-13px;background:white;padding:0 5px;color:var(--blue)}
+.details{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid var(--line);padding-top:17px}.details span{display:block;font-size:12px;color:var(--muted)}.details b{display:block;margin-top:4px}
+.section-title{margin:34px 0 15px;color:var(--navy);font-size:23px}.booking{padding:25px}.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}label{font-size:13px;font-weight:700;display:block;margin-bottom:7px}input{width:100%;padding:13px 14px;border:1px solid #cbd8e1;border-radius:10px;font:inherit;color:var(--ink);background:white}input:focus{outline:3px solid #d6eaff;border-color:var(--blue)}.full{grid-column:1/-1}.btn{border:0;border-radius:10px;background:var(--blue);color:white;padding:14px 20px;font-weight:800;font-size:14px;cursor:pointer}.btn:hover{background:#10558d}.btn:disabled{opacity:.5;cursor:not-allowed}.notice{margin-top:15px;padding:12px 14px;border-radius:10px;background:var(--sky);font-size:13px;color:#31556f}.result{display:none;margin-top:18px;padding:18px;border-radius:12px;background:#eaf7f0;border:1px solid #b7e2ca}.result.show{display:block}.result strong{color:var(--green)}.result p{margin:6px 0 0;color:#315c48}.footer{text-align:center;padding:30px 20px;color:var(--muted);font-size:12px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.stats{grid-template-columns:repeat(3,1fr)}.intro{padding:25px}.nav{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="nav"><div class="brand">🚆 RailBook <span style="font-weight:400">| Student Project</span></div><div class="tag">Java OOPs PBL · Website Demo</div></div></header>
+<main>
+<section class="hero">
+<div class="panel intro"><div class="eyebrow">Simple railway reservation demo</div><h1>Your journey starts with a simple booking.</h1><p>Explore the sample train, check seat availability and create a demo ticket in a few steps.</p>
+<div class="stats"><div class="stat"><b>01</b><span>Sample train</span></div><div class="stat"><b>₹500</b><span>Demo fare</span></div><div class="stat"><b id="seatStat">5</b><span>Seats available</span></div></div></div>
+<article class="train-card"><div><div class="train-top"><div class="train-icon">🚆</div><span class="pill">● Available</span></div><h2 style="margin:17px 0 0;color:#102a43">Godavari Express</h2><p style="margin:5px 0 0">Train No. 12727</p><div class="route"><div class="city"><b>HYB</b><small>Hyderabad</small></div><div class="track"></div><div class="city"><b>VSKP</b><small>Visakhapatnam</small></div></div></div><div class="details"><div><span>Journey</span><b>Demo route</b></div><div><span>Ticket fare</span><b>₹500 / passenger</b></div><div><span>Travel class</span><b>General (demo)</b></div><div><span>Available seats</span><b id="seatCount">5</b></div></div></article>
+</section>
+<h2 class="section-title">Book your demo ticket</h2>
+<section class="booking"><form id="bookingForm"><div class="form-grid">
+<div><label for="passenger">Passenger name</label><input id="passenger" name="passenger" placeholder="Enter full name" required maxlength="60"></div>
+<div><label for="age">Passenger age</label><input id="age" name="age" type="number" placeholder="Enter age" min="1" max="120" required></div>
+<div class="full"><button class="btn" id="bookBtn" type="submit">Book ticket · ₹500</button></div>
+</div></form><div class="notice">This is an academic demo. It does not connect to IRCTC, process payments or create real railway reservations. Bookings are saved in this browser only.</div><div class="result" id="result" role="status" aria-live="polite"></div></section>
+<h2 class="section-title">Project features</h2><div class="panel" style="padding:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px">
+<div>🔎 <b>Train details</b><p style="margin:5px 0 0;font-size:13px">View the sample train and route.</p></div><div>💺 <b>Seat availability</b><p style="margin:5px 0 0;font-size:13px">See remaining demo seats.</p></div><div>🎟️ <b>Ticket booking</b><p style="margin:5px 0 0;font-size:13px">Enter passenger details to book.</p></div><div>🧾 <b>Booking ID</b><p style="margin:5px 0 0;font-size:13px">Receive a generated demo booking ID.</p></div>
+</div>
+</main><footer class="footer">Created by Marka Hariteja Goud · Java OOPs PBL · For educational demonstration only</footer>
+<script>
+const KEY="railbook_demo_bookings_v1";
+const getBookings=()=>{try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch{return []}};
+const saveBookings=x=>localStorage.setItem(KEY,JSON.stringify(x));
+const remaining=()=>Math.max(0,5-getBookings().length);
+function refresh(){document.getElementById("seatStat").textContent=remaining();document.getElementById("seatCount").textContent=remaining();document.getElementById("bookBtn").disabled=remaining()===0;document.getElementById("bookBtn").textContent=remaining()===0?"No seats available":"Book ticket · ₹500"}
+document.getElementById("bookingForm").addEventListener("submit",e=>{
+ e.preventDefault();const name=document.getElementById("passenger").value.trim();const age=Number(document.getElementById("age").value);
+ if(!name||!Number.isInteger(age)||age<1||age>120){alert("Please enter a valid name and age (1–120).");return}
+ const bookings=getBookings();if(bookings.length>=5){alert("Sorry, all demo seats are booked.");refresh();return}
+ const pnr="RB"+Math.random().toString(36).slice(2,8).toUpperCase();bookings.push({pnr,name,age});saveBookings(bookings);
+ const box=document.getElementById("result");box.innerHTML="<strong>✓ Demo booking confirmed!</strong><p>Booking ID: <b>"+pnr+"</b><br>Passenger: "+escapeText(name)+" · Age: "+age+"<br>Train: Godavari Express (12727)<br>Fare: ₹500<br>Remaining seats: "+remaining()+"</p>";box.classList.add("show");e.target.reset();refresh();
+});
+function escapeText(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+refresh();
+</script>
+</body></html>
